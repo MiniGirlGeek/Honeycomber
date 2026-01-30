@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxdxwwjyadir6"]
+
+[ext_resource type="Script" uid="uid://d1l33ab6anjmm" path="res://hex_grid.gd" id="1_esttd"]
+[ext_resource type="PackedScene" uid="uid://bp7emwfreo01p" path="res://honeycomb_cell.tscn" id="2_ube50"]
+
+[node name="HexGrid" type="Node2D"]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_esttd")
+cellScene = ExtResource("2_ube50")
+
+[node name="Honeycomb Cell" parent="." instance=ExtResource("2_ube50")]
+visible = false
+
+[connection signal="zero" from="Honeycomb Cell" to="." method="_on_honeycomb_cell_zero"]

@@ -1,0 +1,66 @@
+[gd_scene load_steps=7 format=3 uid="uid://bp7emwfreo01p"]
+
+[ext_resource type="Script" uid="uid://dvliecfwihfd0" path="res://honeycomb_cell.gd" id="1_e6t7q"]
+[ext_resource type="Texture2D" uid="uid://cwctb1yaxdqxw" path="res://art/top_cell.png" id="2_8trlt"]
+[ext_resource type="Texture2D" uid="uid://cxysfs7w8ujk7" path="res://art/hex_cell.png" id="3_gkfjb"]
+[ext_resource type="Texture2D" uid="uid://cslgk8k3wl7al" path="res://art/queen_cell.png" id="4_8trlt"]
+[ext_resource type="FontFile" uid="uid://dk80n1a5xo4pr" path="res://Super Vanilla.ttf" id="4_ahf8q"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n8yrv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8trlt")
+}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gkfjb")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8trlt")
+}],
+"loop": true,
+"name": &"queen",
+"speed": 5.0
+}]
+
+[node name="Honeycomb Cell" type="RigidBody2D"]
+input_pickable = true
+mass = 0.001
+gravity_scale = 0.0
+freeze = true
+script = ExtResource("1_e6t7q")
+image_width = 444
+image_height = 512
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(0.3, 0.3)
+polygon = PackedVector2Array(-216, -128, 0, -256, 224, -128, 224, 128, 8, 256, -216, 128)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_n8yrv")
+animation = &"queen"
+
+[node name="ConnectedMines" type="Label" parent="."]
+offset_left = -86.0
+offset_top = -190.0
+offset_right = 88.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0.990196, 0.896473, 0.586531, 0.709804)
+theme_override_fonts/font = ExtResource("4_ahf8q")
+theme_override_font_sizes/font_size = 100
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0ftgf0tm03mh"]
+
+[ext_resource type="Script" uid="uid://b5gv54yiybgjh" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bp7emwfreo01p" path="res://honeycomb_cell.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bxdxwwjyadir6" path="res://hex_grid.tscn" id="3_h2yge"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h2yge"]
+
+[node name="Main" type="Node2D"]
+material = SubResource("CanvasItemMaterial_h2yge")
+script = ExtResource("1_0xm2m")
+cell_scene = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 3.05176e-05
+offset_top = 3.05176e-05
+offset_right = 1084.0
+offset_bottom = 1905.0
+mouse_filter = 1
+color = Color(1, 0.894118, 0.572549, 1)
+
+[node name="HexGrid" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(371, 396)
+metadata/_edit_group_ = true
